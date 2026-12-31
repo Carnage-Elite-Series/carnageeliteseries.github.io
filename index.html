@@ -309,5 +309,80 @@
     refreshStandings();
     setInterval(refreshStandings, 60000);
   </script>
+  <!-- CES DISCORD LOGIN -->
+<div id="ces-login" style="
+position:fixed;
+bottom:20px;
+right:20px;
+z-index:9999;
+background:#101b27;
+border:1px solid #00d5cf;
+border-radius:12px;
+padding:15px;
+color:white;
+font-family:Arial,sans-serif;
+">
+  <div id="ces-user-status" style="margin-bottom:10px;">
+    Not signed in
+  </div>
+  <button id="ces-login-button" style="
+  background:#00d5cf;
+  color:#08111c;
+  border:0;
+  padding:11px 16px;
+  border-radius:7px;
+  font-weight:bold;
+  cursor:pointer;
+  ">
+    Continue with Discord
+  </button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://cmhlswlwfglzxctjgdke.supabase.co";
+const SUPABASE_KEY = "sb_publishable_6qaoY-ovA1RtqvaUf5-b2A_cLW4W_H8";
+
+const cesSupabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const loginButton = document.getElementById("ces-login-button");
+const userStatus = document.getElementById("ces-user-status");
+
+async function updateCESLogin() {
+  const { data: { session } } = await cesSupabase.auth.getSession();
+
+  if (session) {
+    userStatus.textContent =
+      "Signed in: " + (session.user.user_metadata.full_name || "Discord user");
+    loginButton.textContent = "Sign Out";
+  } else {
+    userStatus.textContent = "Not signed in";
+    loginButton.textContent = "Continue with Discord";
+  }
+}
+
+loginButton.addEventListener("click", async () => {
+  const { data: { session } } = await cesSupabase.auth.getSession();
+
+  if (session) {
+    await cesSupabase.auth.signOut();
+    updateCESLogin();
+  } else {
+    await cesSupabase.auth.signInWithOAuth({
+      provider: "discord",
+      options: {
+        redirectTo: window.location.origin + window.location.pathname
+      }
+    });
+  }
+});
+
+updateCESLogin();
+</script>
+<!-- END CES DISCORD LOGIN -->
 </body>
 </html>
