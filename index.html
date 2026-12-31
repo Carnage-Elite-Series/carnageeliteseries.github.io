@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carnage Elite Series | CES</title>
+<style>
+:root {
+  --bg:#080d14;
+  --panel:#101b27;
+  --teal:#00d5cf;
+  --blue:#58baff;
+  --white:#f4f8fc;
+  --muted:#9aabba;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:Arial, sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  line-height:1.6;
+}
+header {
+  position:sticky; top:0; z-index:10;
+  background:#080d14ed;
+  border-bottom:1px solid #1d3545;
+  padding:17px 7%;
+  display:flex; justify-content:space-between;
+  align-items:center; flex-wrap:wrap; gap:15px;
+}
+.logo { font-size:21px; font-weight:900; letter-spacing:1px; }
+.logo span { color:var(--teal); }
+nav { display:flex; gap:20px; flex-wrap:wrap; }
+nav a { color:var(--white); text-decoration:none; font-size:13px; }
+nav a:hover { color:var(--teal); }
+.hero {
+  min-height:510px; padding:100px 8%;
+  display:flex; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center;
+  background:radial-gradient(ellipse at center,#123c4c 0%,#0b1723 48%,#080d14 80%);
+  border-bottom:1px solid #1c5260;
+}
+.eyebrow { color:var(--teal); font-weight:bold; letter-spacing:4px; font-size:13px; }
+.hero h1 { font-size:clamp(42px,8vw,76px); line-height:1.05; margin:17px 0; }
+.hero h1 span { color:var(--teal); }
+.hero p { color:var(--muted); max-width:600px; }
+.buttons { display:flex; gap:13px; margin-top:28px; flex-wrap:wrap; justify-content:center; }
+.btn {
+  display:inline-block; padding:13px 23px; border-radius:5px;
+  background:var(--teal); color:#071217; text-decoration:none;
+  font-weight:bold; font-size:13px;
+}
+.btn.secondary { background:transparent; border:1px solid var(--blue); color:var(--blue); }
+section { padding:75px 8%; }
+.section-title { text-align:center; margin-bottom:38px; }
+.section-title h2 { font-size:32px; }
+.section-title p { color:var(--muted); margin-top:7px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; }
+.card {
+  background:var(--panel); border:1px solid #20394a;
+  padding:28px; border-radius:9px;
+}
+.card h3 { font-size:23px; margin-bottom:8px; }
+.card p { color:var(--muted); font-size:14px; }
+.card .tag { color:var(--teal); font-size:12px; font-weight:bold; letter-spacing:2px; }
+.card.masters { border-top:3px solid var(--blue); }
+.card.elite { border-top:3px solid var(--teal); }
+.card.masters .tag { color:var(--blue); }
+.card .btn { margin-top:20px; }
+.dark-section { background:#0c141e; }
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; min-width:480px; }
+th,td { padding:15px; text-align:left; border-bottom:1px solid #243442; }
+th { color:var(--teal); font-size:12px; letter-spacing:1px; }
+td { color:#d7e3ed; font-size:14px; }
+.empty { text-align:center; padding:28px; color:var(--muted); }
+.callout {
+  text-align:center; padding:45px 25px;
+  background:linear-gradient(120deg,#103542,#10243b);
+  border:1px solid #236070; border-radius:10px;
+}
+.callout h2 { font-size:30px; margin-bottom:10px; }
+.callout p { color:#b9cbd8; }
+footer {
+  padding:30px 8%; text-align:center;
+  color:var(--muted); border-top:1px solid #20313e; font-size:13px;
+}
+footer strong { color:var(--teal); }
+@media(max-width:600px) {
+  header { justify-content:center; }
+  nav { justify-content:center; gap:12px; }
+  section { padding:55px 6%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CARNAGE <span>ELITE SERIES</span></div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#divisions">DIVISIONS</a>
+    <a href="#tournaments">TOURNAMENTS</a>
+    <a href="#standings">STANDINGS</a>
+    <a href="#register">REGISTER</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">WELCOME TO THE COMPETITION</div>
+  <h1>CARNAGE <span>ELITE</span><br>SERIES</h1>
+  <p>A competitive Call of Duty league built for players who want to compete, improve, and prove themselves.</p>
+  <div class="buttons">
+    <a class="btn" href="#register">JOIN THE LEAGUE</a>
+    <a class="btn secondary" href="#divisions">EXPLORE DIVISIONS</a>
+  </div>
+</section>
+
+<section id="divisions">
+  <div class="section-title">
+    <h2>OUR DIVISIONS</h2>
+    <p>Two competitive divisions. One place to prove yourself.</p>
+  </div>
+  <div class="cards">
+    <div class="card elite">
+      <div class="tag">LOWER DIVISION</div>
+      <h3>CES ELITE</h3>
+      <p>For players ranked Diamond III and below. Develop your skills, compete against other rising players, and work your way up.</p>
+      <a class="btn" href="#register">JOIN ELITE</a>
+    </div>
+    <div class="card masters">
+      <div class="tag">UPPER DIVISION</div>
+      <h3>CES MASTERS</h3>
+      <p>For players ranked Crimson and above. Bring your best game and compete at the highest level of CES.</p>
+      <a class="btn secondary" href="#register">JOIN MASTERS</a>
+    </div>
+  </div>
+</section>
+
+<section class="dark-section" id="tournaments">
+  <div class="section-title">
+    <h2>TOURNAMENTS</h2>
+    <p>Upcoming competitions and special events.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="tag">COMING SOON</div>
+      <h3>CES EVENTS</h3>
+      <p>Official Carnage Elite Series tournaments and competitions will be announced here.</p>
+    </div>
+    <div class="card">
+      <div class="tag">EVENT UPDATES</div>
+      <h3>STAY CONNECTED</h3>
+      <p>Check back for tournament dates, formats, brackets, and registration information.</p>
+    </div>
+  </div>
+</section>
+
+<section id="standings">
+  <div class="section-title">
+    <h2>LEAGUE STANDINGS</h2>
+    <p>Official team standings will appear here once the season begins.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3>CES Elite</h3>
+      <div class="empty">Standings coming soon.</div>
+    </div>
+    <div class="card">
+      <h3>CES Masters</h3>
+      <div class="empty">Standings coming soon.</div>
+    </div>
+  </div>
+</section>
+
+<section class="dark-section" id="register">
+  <div class="callout">
+    <div class="eyebrow">YOUR NEXT CHALLENGE STARTS HERE</div>
+    <h2>READY TO COMPETE?</h2>
+    <p>Bring your team. Represent your division. Make your mark.</p>
+    <div class="buttons">
+      <a class="btn" href="mailto:">REGISTRATION COMING SOON</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>CARNAGE ELITE SERIES</strong><br>
+  Competitive Call of Duty • All Platforms<br>
+  <p style="margin-top:10px">© 2026 Carnage Elite Series. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
